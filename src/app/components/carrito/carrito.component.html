@@ -1,0 +1,30 @@
+<div class="titulo-carrito"><h2>Tu carrito</h2><span>{{ cantidadTotal }} {{ cantidadTotal === 1 ? 'unidad' : 'unidades' }}</span></div>
+<div role="status">
+  @if (aviso) { <p class="aviso-carrito">{{ aviso }}</p> }
+</div>
+@if (productos.length === 0) {
+  <div class="estado-vacio"><h3>Tu carrito está vacío</h3><p>Elige tu próximo juego y añádelo aquí.</p></div>
+} @else {
+  <ul>
+    <!-- Cada línea tiene el id del juego como clave, incluso cuando cambia su cantidad. -->
+    @for (producto of productos; track producto.videojuego.id) {
+      <li>
+        <h3>{{ producto.videojuego.nombre }}</h3>
+        <p>{{ producto.videojuego.plataforma }} · {{ producto.videojuego.precio | currency:'EUR' }} / ud.</p>
+        <div class="linea-cantidad">
+          <!-- Los eventos envían un id, sin cambiar directamente los datos recibidos por Input. -->
+          <div class="controles">
+            <button type="button" class="secundario" (click)="disminuir.emit(producto.videojuego.id)" [attr.aria-label]="'Disminuir unidades de ' + producto.videojuego.nombre">−</button>
+            <span class="cantidad" [attr.aria-label]="'Cantidad de ' + producto.videojuego.nombre">{{ producto.cantidad }}</span>
+            <button type="button" class="secundario" (click)="aumentar.emit(producto.videojuego.id)" [attr.aria-label]="'Aumentar unidades de ' + producto.videojuego.nombre">+</button>
+          </div>
+          <strong>{{ producto.videojuego.precio * producto.cantidad | currency:'EUR' }}</strong>
+        </div>
+        <button type="button" class="boton-texto" (click)="eliminar.emit(producto.videojuego.id)" [attr.aria-label]="'Eliminar ' + producto.videojuego.nombre">Eliminar</button>
+      </li>
+    }
+  </ul>
+  <button type="button" class="boton-texto" (click)="vaciar.emit()">Vaciar carrito</button>
+}
+<!-- El total se recibe del padre y también aparece cuando vale cero. -->
+<div class="total"><span>Total</span><strong>{{ precioTotal | currency:'EUR' }}</strong></div>

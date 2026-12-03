@@ -1,0 +1,13 @@
+.titulo-carrito { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+h2 { font-size: 1.3rem; margin: 0; }
+.titulo-carrito span, li p { color: #b8bdce; font-size: .85rem; }
+.aviso-carrito { color: #d3c9ff; font-size: .9rem; line-height: 1.5; margin: 12px 0 0; }
+ul { padding: 0; list-style: none; margin: 20px 0 0; }
+li { border-bottom: 1px solid #3b3e50; padding: 16px 0; }
+li h3 { font-size: 1rem; margin: 0; }
+li p { margin: 8px 0 14px; }
+.linea-cantidad, .controles { display: flex; align-items: center; gap: 10px; }
+.linea-cantidad { justify-content: space-between; flex-wrap: wrap; }
+.controles button { min-width: 40px; padding: 8px; }
+.cantidad { min-width: 20px; text-align: center; }
+.total { border-top: 1px solid #3b3e50; margin-top: 20px; padding-top: 20px; display: flex; justify-content: space-between; font-size: 1.2rem; gap: 12px; }
