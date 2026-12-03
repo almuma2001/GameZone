@@ -1,0 +1,4 @@
+main { max-width: 1240px; margin: auto; padding: 16px 24px 48px; }
+.aviso { background: #493c24; color: #ffe3aa; }
+footer { border-top: 1px solid #353849; padding: 24px; text-align: center; color: #b8bdce; font-size: .85rem; line-height: 1.6; }
+@media (max-width: 520px) { main { padding: 12px 16px 32px; } }

@@ -1,0 +1,7 @@
+<app-cabecera [cantidadTotal]="cesta.cantidadTotal" />
+<main>
+  @if (cesta.mensajeAlmacenamiento) { <p class="aviso" role="alert">{{ cesta.mensajeAlmacenamiento }}</p> }
+  <!-- Angular Router muestra aquí la página de la ruta activa. -->
+  <router-outlet />
+</main>
+<footer>GameZone - Tienda de videojuegos</footer>
