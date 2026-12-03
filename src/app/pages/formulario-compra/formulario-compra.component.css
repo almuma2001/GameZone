@@ -1,0 +1,15 @@
+.compra { max-width: 600px; margin: 24px auto; padding: clamp(16px, 4vw, 28px); background: #20232f; border: 1px solid #363a4c; border-radius: 10px; }
+a { color: #d0c3ff; }
+h1 { font-size: clamp(1.4rem, 5vw, 2rem); }
+h2 { font-size: 1.1rem; }
+.resumen { padding-left: 24px; line-height: 1.5; }
+.exito { padding: 16px; border-radius: 6px; background: #233e36; color: #b5f0d7; line-height: 1.5; }
+.ayuda { color: #b8bdce; font-size: .9rem; line-height: 1.5; }
+.error { color: #ffb7bd; font-size: .9rem; margin: 8px 0; }
+form label { margin-top: 16px; }
+.campo-telefono { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 8px; }
+fieldset { min-width: 0; margin: 24px 0 0; padding: 0; border: 0; }
+legend { padding: 0; font-size: 1.1rem; font-weight: bold; }
+.campos-envio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+button { width: 100%; margin-top: 20px; }
+@media (max-width: 480px) { .campos-envio { grid-template-columns: 1fr; } }

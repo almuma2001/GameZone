@@ -1,0 +1,111 @@
+<section class="compra" aria-labelledby="titulo-compra">
+  <a routerLink="/" fragment="carrito">Volver a la tienda</a>
+  <h1 id="titulo-compra">Finalizar compra</h1>
+  @if (mensajeCompra) {
+    <p class="exito" role="status">{{ mensajeCompra }}</p>
+  } @else if (cesta.carrito.length === 0) {
+    <p>Tu carrito está vacío. Añade un videojuego para poder finalizar.</p>
+  } @else {
+    <h2>Resumen del pedido</h2>
+    <ul class="resumen">
+      @for (producto of cesta.carrito; track producto.videojuego.id) {
+        <li>{{ producto.videojuego.nombre }} × {{ producto.cantidad }}</li>
+      }
+    </ul>
+    <p><strong>Total: {{ cesta.precioTotal | currency:'EUR' }}</strong></p>
+    <p class="ayuda">Completa tus datos de contacto y la dirección de envío.</p>
+    <!-- #formulario obtiene el estado del formulario; ngSubmit llama a nuestra función al enviarlo. -->
+    <form #formulario="ngForm" (ngSubmit)="finalizarCompra(formulario)" novalidate>
+      <label for="nombre">Nombre del cliente</label>
+      <!-- name identifica el campo; required exige contenido y pattern rechaza nombres solo con espacios. -->
+      <input id="nombre" name="nombre" autocomplete="name" [(ngModel)]="nombre" required pattern=".*\S.*"
+        #campoNombre="ngModel" aria-describedby="error-nombre" [attr.aria-invalid]="campoNombre.invalid && campoNombre.touched">
+      <div id="error-nombre">
+        <!-- touched significa que se ha visitado y abandonado el campo. -->
+        @if (campoNombre.invalid && campoNombre.touched) { <p class="error">Escribe tu nombre; no puede contener solo espacios.</p> }
+      </div>
+      <label for="correo">Correo electrónico</label>
+      <!-- email es el validador de Angular para el formato del correo. ngModel conecta el campo con correo. -->
+      <input id="correo" name="correo" type="email" autocomplete="email" [(ngModel)]="correo" required email
+        #campoCorreo="ngModel" aria-describedby="error-correo" [attr.aria-invalid]="campoCorreo.invalid && campoCorreo.touched">
+      <div id="error-correo">
+        @if (campoCorreo.invalid && campoCorreo.touched) { <p class="error">Introduce un correo electrónico válido.</p> }
+      </div>
+      <label for="telefono">Teléfono de contacto</label>
+      <div class="campo-telefono">
+        <select name="prefijoTelefono" autocomplete="tel-country-code" aria-label="Prefijo telefónico"
+          [(ngModel)]="prefijoTelefono" required>
+          <option value="+34" label="+34">España (+34)</option>
+          <option value="+351" label="+351">Portugal (+351)</option>
+          <option value="+33" label="+33">Francia (+33)</option>
+          <option value="+49" label="+49">Alemania (+49)</option>
+          <option value="+39" label="+39">Italia (+39)</option>
+          <option value="+44" label="+44">Reino Unido (+44)</option>
+          <option value="+1" label="+1">Estados Unidos y Canadá (+1)</option>
+          <option value="+52" label="+52">México (+52)</option>
+          <option value="+54" label="+54">Argentina (+54)</option>
+          <option value="+56" label="+56">Chile (+56)</option>
+          <option value="+57" label="+57">Colombia (+57)</option>
+          <option value="+51" label="+51">Perú (+51)</option>
+        </select>
+        <input id="telefono" name="telefono" type="tel" autocomplete="tel-national" ngModel required
+          pattern="(?:[ \(\).\-]*[0-9]){7,13}[ \(\).\-]*"
+          #campoTelefono="ngModel" aria-describedby="error-telefono" [attr.aria-invalid]="campoTelefono.invalid && campoTelefono.touched">
+      </div>
+      <div id="error-telefono">
+        @if (campoTelefono.invalid && campoTelefono.touched) { <p class="error">Introduce entre 7 y 13 dígitos sin incluir el prefijo.</p> }
+      </div>
+
+      <fieldset>
+        <legend>Dirección de envío</legend>
+        <label for="direccion">Calle y número</label>
+        <input id="direccion" name="direccion" autocomplete="shipping address-line1" ngModel required pattern=".*\S.*"
+          #campoDireccion="ngModel" aria-describedby="error-direccion" [attr.aria-invalid]="campoDireccion.invalid && campoDireccion.touched">
+        <div id="error-direccion">
+          @if (campoDireccion.invalid && campoDireccion.touched) { <p class="error">Introduce la calle y el número.</p> }
+        </div>
+
+        <label for="direccion2">Piso, puerta u otros detalles (opcional)</label>
+        <input id="direccion2" name="direccion2" autocomplete="shipping address-line2" ngModel>
+
+        <div class="campos-envio">
+          <div>
+            <label for="codigo-postal">Código postal</label>
+            <input id="codigo-postal" name="codigoPostal" autocomplete="shipping postal-code" ngModel required
+              pattern="[A-Za-z0-9](?:[A-Za-z0-9 \-]{0,10}[A-Za-z0-9])?"
+              #campoCodigoPostal="ngModel" aria-describedby="error-codigo-postal" [attr.aria-invalid]="campoCodigoPostal.invalid && campoCodigoPostal.touched">
+            <div id="error-codigo-postal">
+              @if (campoCodigoPostal.invalid && campoCodigoPostal.touched) { <p class="error">Introduce un código postal válido.</p> }
+            </div>
+          </div>
+          <div>
+            <label for="localidad">Localidad</label>
+            <input id="localidad" name="localidad" autocomplete="shipping address-level2" ngModel required pattern=".*\S.*"
+              #campoLocalidad="ngModel" aria-describedby="error-localidad" [attr.aria-invalid]="campoLocalidad.invalid && campoLocalidad.touched">
+            <div id="error-localidad">
+              @if (campoLocalidad.invalid && campoLocalidad.touched) { <p class="error">Introduce la localidad.</p> }
+            </div>
+          </div>
+          <div>
+            <label for="provincia">Provincia o región</label>
+            <input id="provincia" name="provincia" autocomplete="shipping address-level1" ngModel required pattern=".*\S.*"
+              #campoProvincia="ngModel" aria-describedby="error-provincia" [attr.aria-invalid]="campoProvincia.invalid && campoProvincia.touched">
+            <div id="error-provincia">
+              @if (campoProvincia.invalid && campoProvincia.touched) { <p class="error">Introduce la provincia o región.</p> }
+            </div>
+          </div>
+          <div>
+            <label for="pais">País</label>
+            <input id="pais" name="pais" autocomplete="shipping country-name" ngModel required pattern=".*\S.*"
+              #campoPais="ngModel" aria-describedby="error-pais" [attr.aria-invalid]="campoPais.invalid && campoPais.touched">
+            <div id="error-pais">
+              @if (campoPais.invalid && campoPais.touched) { <p class="error">Introduce el país.</p> }
+            </div>
+          </div>
+        </div>
+      </fieldset>
+      <!-- [disabled] impide pulsar el botón mientras el formulario sea inválido. -->
+      <button type="submit" [disabled]="formulario.invalid">Confirmar pedido</button>
+    </form>
+  }
+</section>
