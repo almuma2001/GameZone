@@ -1,0 +1,13 @@
+<article class="tarjeta">
+  <!-- Los corchetes asignan a una propiedad HTML el valor de una variable. -->
+  <img [src]="videojuego.imagen" [alt]="'Portada de ' + videojuego.nombre" width="640" height="360">
+  <div class="contenido">
+    <p class="plataforma">{{ videojuego.plataforma }}</p>
+    <h3>{{ videojuego.nombre }}</h3>
+    <p class="genero">{{ videojuego.genero }}</p>
+    <!-- La barra | aplica un pipe, que cambia la presentación del precio, no su valor. -->
+    <p class="precio">{{ videojuego.precio | currency:'EUR' }}</p>
+    <!-- (click) ejecuta la función al pulsar; aria-label distingue botones iguales. -->
+    <button type="button" (click)="agregarAlCarrito()" [attr.aria-label]="'Añadir ' + videojuego.nombre + ' al carrito'">Añadir al carrito</button>
+  </div>
+</article>

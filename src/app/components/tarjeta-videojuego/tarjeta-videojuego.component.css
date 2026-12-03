@@ -1,0 +1,8 @@
+.tarjeta { height: 100%; background: #20232f; border: 1px solid #363a4c; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.tarjeta img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.contenido { padding: 16px; display: flex; flex-direction: column; flex: 1; align-items: flex-start; }
+.plataforma { color: #c4b8ff; font-size: .85rem; margin: 0 0 10px; }
+h3 { font-size: 1.1rem; margin: 0 0 8px; }
+.genero { color: #b8bdce; font-size: .9rem; margin: 0 0 16px; }
+.precio { font-size: 1.2rem; font-weight: bold; margin: auto 0 16px; }
+button { width: 100%; }
