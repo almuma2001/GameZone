@@ -1,0 +1,22 @@
+<section class="introduccion" aria-labelledby="titulo">
+  <p class="etiqueta">TU PRÓXIMA PARTIDA EMPIEZA AQUÍ</p>
+  <h1 id="titulo">Encuentra tu próximo juego.</h1>
+  <p>Explora el catálogo, elige tu plataforma y prepara tu próxima aventura.</p>
+</section>
+<div class="distribucion">
+  <section id="catalogo" aria-labelledby="titulo-catalogo">
+    <h2 id="titulo-catalogo">Catálogo de videojuegos</h2>
+    <!-- Los eventos de buscador actualizan las variables del padre. $event contiene el valor emitido. -->
+    <app-buscador [plataformas]="plataformas" (busquedaCambiada)="busqueda = $event" (plataformaCambiada)="plataforma = $event" />
+    <app-catalogo [videojuegos]="videojuegosFiltrados" (agregar)="cesta.agregarAlCarrito($event)" />
+  </section>
+  <aside id="carrito" aria-label="Carrito">
+    <app-carrito [productos]="cesta.carrito" [cantidadTotal]="cesta.cantidadTotal" [precioTotal]="cesta.precioTotal"
+      [aviso]="cesta.mensajeCarrito"
+      (aumentar)="cesta.aumentarCantidad($event)" (disminuir)="cesta.disminuirCantidad($event)"
+      (eliminar)="cesta.eliminarProducto($event)" (vaciar)="cesta.vaciarCarrito()" />
+    @if (cesta.carrito.length > 0) {
+      <a class="enlace-compra" routerLink="/finalizar-compra">Finalizar compra</a>
+    }
+  </aside>
+</div>
