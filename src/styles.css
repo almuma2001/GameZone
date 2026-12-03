@@ -1,0 +1,25 @@
+@font-face {
+  font-family: 'VCR OSD Mono';
+  src: url('/fuentes/VCR_OSD_MONO_1.001.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #151720; color: #f3f3fa; font-family: 'VCR OSD Mono', monospace; font-size: 16px; }
+button, input, select { font: inherit; }
+button { border: 1px solid transparent; border-radius: 6px; padding: 11px 14px; background: #715bd6; color: #fff; cursor: pointer; min-height: 44px; }
+button:hover:not(:disabled) { background: #806be3; }
+button:disabled { background: #414454; color: #bfc2d0; cursor: not-allowed; }
+.secundario { background: #343749; border-color: #52576f; }
+.boton-texto { background: transparent; color: #d0c3ff; padding: 8px 0; text-decoration: underline; font-size: .9rem; }
+.boton-texto:hover:not(:disabled) { background: transparent; color: #fff; }
+label { display: block; font-size: .9rem; margin-bottom: 8px; color: #dcdeea; }
+input, select { display: block; width: 100%; min-width: 0; padding: 11px 12px; border-radius: 6px; border: 1px solid #565b72; color: #fff; background: #181b25; }
+input::placeholder { color: #9da4ba; }
+select { appearance: none; padding-right: 36px; background-image: url('/iconos/desplegable.svg'); background-repeat: no-repeat; background-position: right 12px center; background-size: 12px; }
+:focus-visible { outline: 3px solid #c1b2ff; outline-offset: 3px; }
+.estado-vacio { text-align: center; border: 1px dashed #51566c; border-radius: 8px; padding: 24px 16px; margin: 20px 0; }
+.estado-vacio h3 { font-size: 1rem; margin: 0 0 10px; }
+.estado-vacio p { color: #b8bdce; font-size: .9rem; line-height: 1.5; margin: 0; }
