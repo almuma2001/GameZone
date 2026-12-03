@@ -1,0 +1,2 @@
+.filtros { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-bottom: 24px; }
+@media (max-width: 600px) { .filtros { grid-template-columns: 1fr; } }

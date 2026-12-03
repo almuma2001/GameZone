@@ -1,0 +1,16 @@
+<div class="filtros">
+  <div>
+    <label for="busqueda">Buscar un videojuego</label>
+    <!-- [(ngModel)] sincroniza campo y variable. ngModelChange envía el nuevo valor ($event) al padre. -->
+    <input id="busqueda" type="search" placeholder="Escribe el nombre del juego…"
+      [(ngModel)]="busqueda" (ngModelChange)="busquedaCambiada.emit($event)">
+  </div>
+  <div>
+    <label for="plataforma">Plataforma</label>
+    <select id="plataforma" [(ngModel)]="plataforma" (ngModelChange)="plataformaCambiada.emit($event)">
+      <option value="">Todas las plataformas</option>
+      <!-- @for repite una opción por plataforma; track utiliza su nombre único. -->
+      @for (opcion of plataformas; track opcion) { <option [value]="opcion">{{ opcion }}</option> }
+    </select>
+  </div>
+</div>
