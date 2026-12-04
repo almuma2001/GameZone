@@ -1,5 +1,11 @@
 # GameZone - Tienda de videojuegos (Angular)
 
+## 🌐 Web publicada
+
+**https://game-zone-coral-zeta.vercel.app**
+
+Desplegada en Vercel: se actualiza automáticamente con cada `git push` a `main`.
+
 ## Autores
 
 - **Álvaro Muñoz Martínez**
